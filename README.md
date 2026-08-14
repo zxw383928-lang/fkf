@@ -47,7 +47,7 @@ cd /data/data/com.termux/files/home/minecraft-bedrock-phone
 
 ## 网页控制台
 
-在 Termux 中启动本机网页控制台：
+打开服务器时会自动启动本机网页控制台；也可以在 Termux 中手动启动：
 
 ```bash
 cd /data/data/com.termux/files/home/minecraft-bedrock-phone

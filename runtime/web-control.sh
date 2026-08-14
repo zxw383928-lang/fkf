@@ -19,9 +19,19 @@ case "$mode" in
     sleep 1
     token="$(cat "$base_dir/web.token")"
     printf '%s\n' "局域网控制台令牌地址："
-    for address in $(ifconfig 2>/dev/null | awk '/inet / {print $2}' | grep -Ev '^(127\\.|172\\.30\\.)' | sort -u); do
-      printf 'http://%s:8787/?token=%s\n' "$address" "$token"
-    done
+    addresses="$(ifconfig 2>/dev/null | awk '
+      /^[^[:space:]].*:/ { iface=$1; sub(/:$/, "", iface) }
+      /[[:space:]]inet / {
+        if (iface !~ /^(lo|ccmni|rmnet|tun|vgate|dummy)/ && $2 !~ /^127\\./) print $2
+      }
+    ' | sort -u)"
+    if [[ -z "$addresses" ]]; then
+      printf '%s\n' "当前没有发现 Wi-Fi/热点地址，请先开启热点或连接 Wi-Fi。"
+    else
+      for address in $addresses; do
+        printf 'http://%s:8787/?token=%s\n' "$address" "$token"
+      done
+    fi
     ;;
   stop)
     if [[ -f "$pid_file" ]]; then kill "$(cat "$pid_file")" 2>/dev/null || true; mv "$pid_file" "$pid_file.stopped"; fi

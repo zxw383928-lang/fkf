@@ -14,6 +14,8 @@ case "${1:-status}" in
       printf '%s\n' '{"ok":false,"error":"请先初始化服务端"}'
       exit 2
     fi
+    # 启动服务器时同时启动本机网页控制台；丢弃网页日志，保持 App 接收的输出为单个 JSON。
+    "$base_dir/web-control.sh" start >/dev/null 2>&1 || true
     if tmux has-session -t "$session" 2>/dev/null; then
       printf '%s\n' '{"ok":true,"message":"服务器已经在运行"}'
       exit 0
