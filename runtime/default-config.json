@@ -1,0 +1,10 @@
+{
+  "serverName": "手机基岩服务器",
+  "maxPlayers": 6,
+  "viewDistance": 6,
+  "tickDistance": 4,
+  "port": 19132,
+  "gameMode": "survival",
+  "difficulty": "normal",
+  "allowCheats": false
+}

@@ -1,0 +1,22 @@
+# 本机运行状态、日志和控制台令牌
+runtime/config.json
+runtime/install.state
+runtime/install.pid
+runtime/*.pid
+runtime/*.stopped
+runtime/*.log
+runtime/web.token
+
+# 构建产物（APK 发布包保留在 dist/）
+build/
+dist/*.idsig
+
+# 私有签名密钥
+tools/*.keystore
+
+# 官方服务端压缩包体积大且不属于本项目源码
+bedrock-server.zip*
+debian-*.tar.xz
+
+# 本机临时检查文件
+web-page-check.html
